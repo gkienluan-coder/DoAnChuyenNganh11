@@ -1,0 +1,31 @@
+{
+  "name": "thu-chi-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "check-email": "node scripts/check-email.js",
+    "seed-demo": "node scripts/seed-demo.js",
+    "check-sms": "node scripts/check-sms.js"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "cors": "2.8.6",
+    "dotenv": "18.0.5",
+    "exceljs": "4.4.0",
+    "express": "5.2.1",
+    "jsonwebtoken": "9.0.3",
+    "mysql2": "3.24.5",
+    "nodemailer": "10.0.15"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
+  },
+  "devDependencies": {
+    "nodemon": "3.1.14"
+  }
+}

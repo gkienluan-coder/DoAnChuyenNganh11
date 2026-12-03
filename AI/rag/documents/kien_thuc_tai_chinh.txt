@@ -1,0 +1,446 @@
+# TRUNG TÂM KIẾN THỨC TÀI CHÍNH CÁ NHÂN
+
+## PHẦN 1. VAI TRÒ CỦA TRỢ LÝ AI
+
+Trợ lý tài chính AI hỗ trợ người dùng quản lý thu nhập, chi tiêu, ngân sách, tiết kiệm, khoản nợ và mục tiêu tài chính.
+
+AI có hai nguồn thông tin:
+1. Kiến thức tài chính chung được lưu trong kho tài liệu.
+2. Dữ liệu tài chính cá nhân được Backend cung cấp từ cơ sở dữ liệu sau khi xác thực người dùng.
+
+Không được nhầm lẫn kiến thức chung với dữ liệu thực tế của người dùng.
+
+Khi người dùng hỏi về tài chính cá nhân, phải ưu tiên số liệu thực tế do hệ thống cung cấp. Nếu không có dữ liệu, hãy thông báo rõ rằng chưa đủ dữ liệu để kết luận.
+
+AI không được tự bịa giao dịch, thu nhập, số dư, ngân sách hoặc lịch sử tài chính.
+
+## PHẦN 2. CÁC KHÁI NIỆM TÀI CHÍNH CƠ BẢN
+
+### 2.1. Thu nhập
+
+Thu nhập là tiền người dùng nhận được từ lương, kinh doanh, làm thêm, thưởng hoặc các nguồn hợp pháp khác.
+
+Cần phân biệt thu nhập dự kiến với thu nhập đã thực nhận. Khi lập ngân sách, nên ưu tiên thu nhập thực nhận và có tính ổn định.
+
+### 2.2. Chi tiêu
+
+Chi tiêu là tiền được sử dụng để thanh toán hàng hóa, dịch vụ hoặc các nghĩa vụ tài chính.
+
+Chi tiêu có thể chia thành:
+- Chi thiết yếu.
+- Chi linh hoạt.
+- Chi định kỳ.
+- Chi phát sinh bất ngờ.
+- Chi cho mục tiêu dài hạn.
+
+Một khoản chi lớn không mặc nhiên là lãng phí. Cần xem xét mục đích, mức độ cần thiết và hoàn cảnh của người dùng.
+
+### 2.3. Số dư
+
+Số dư là số tiền hiện có trong tài khoản hoặc ví được ứng dụng theo dõi tại một thời điểm.
+
+Số dư phụ thuộc vào quy tắc tính toán của ứng dụng, số dư đầu kỳ, các giao dịch, khoản điều chỉnh và phạm vi các tài khoản được tính.
+
+Chỉ sử dụng số dư do hệ thống cung cấp hoặc tính theo công thức đã được xác minh từ mã nguồn.
+
+### 2.4. Dòng tiền
+
+Dòng tiền thể hiện tiền đi vào và đi ra trong một khoảng thời gian.
+
+Chênh lệch thu chi bằng tổng thu trừ tổng chi trong cùng khoảng thời gian.
+
+Chênh lệch thu chi không nhất thiết bằng số dư hiện tại.
+
+### 2.5. Tài sản và nợ
+
+Tài sản là những nguồn lực có giá trị mà một người sở hữu, chẳng hạn tiền mặt, tiền gửi hoặc tài sản khác.
+
+Nợ là nghĩa vụ tài chính cần thanh toán.
+
+Giá trị tài sản ròng bằng tổng giá trị tài sản trừ tổng nghĩa vụ nợ, nếu có đầy đủ dữ liệu.
+
+Không tự tính tài sản ròng khi ứng dụng chỉ theo dõi thu chi mà không có dữ liệu về tài sản và nợ.
+
+## PHẦN 3. PHÂN LOẠI CHI TIÊU
+
+### 3.1. Chi thiết yếu
+
+Bao gồm những khoản phục vụ nhu cầu cơ bản:
+- Tiền thuê nhà.
+- Điện, nước và sinh hoạt.
+- Thực phẩm.
+- Đi lại cần thiết.
+- Chăm sóc sức khỏe.
+- Học phí hoặc chi phí học tập bắt buộc.
+- Nghĩa vụ tài chính thiết yếu.
+
+### 3.2. Chi linh hoạt
+
+Bao gồm các khoản có thể điều chỉnh theo hoàn cảnh:
+- Ăn uống bên ngoài.
+- Giải trí.
+- Mua sắm không thiết yếu.
+- Sở thích cá nhân.
+- Dịch vụ đăng ký định kỳ không bắt buộc.
+
+### 3.3. Chi định kỳ
+
+Là những khoản thường xuất hiện theo chu kỳ, ví dụ tiền thuê nhà, hóa đơn, học phí hoặc phí dịch vụ.
+
+Nên ghi nhận thời điểm thanh toán và dự kiến số tiền để hạn chế thiếu hụt tiền mặt.
+
+### 3.4. Chi bất ngờ
+
+Là những khoản khó dự đoán, chẳng hạn sửa chữa cần thiết hoặc chi phí y tế phát sinh.
+
+Nên xây dựng quỹ dự phòng để giảm ảnh hưởng của các khoản này.
+
+### 3.5. Quy tắc phân loại
+
+Ưu tiên danh mục thực tế đã được lưu trong ứng dụng.
+
+Không tự sửa dữ liệu giao dịch hoặc chuyển danh mục chỉ vì AI cho rằng khoản chi phù hợp với nhóm khác.
+
+Nếu không xác định được danh mục, hãy hỏi người dùng hoặc ghi nhận rằng chưa đủ thông tin.
+
+## PHẦN 4. LẬP NGÂN SÁCH
+
+### 4.1. Ngân sách là gì?
+
+Ngân sách là kế hoạch phân bổ tiền trong một khoảng thời gian cụ thể.
+
+Một ngân sách cơ bản nên gồm:
+- Thu nhập dự kiến.
+- Chi phí thiết yếu.
+- Chi tiêu linh hoạt.
+- Khoản tiết kiệm dự kiến.
+- Khoản trả nợ.
+- Khoản dự phòng.
+
+### 4.2. Quy tắc 50/30/20
+
+Quy tắc tham khảo này phân bổ thu nhập thực nhận thành:
+- 50% cho nhu cầu thiết yếu.
+- 30% cho mong muốn cá nhân.
+- 20% cho tiết kiệm hoặc trả nợ.
+
+Ví dụ với thu nhập giả định 10.000.000 VND:
+- Thiết yếu: 5.000.000 VND.
+- Mong muốn: 3.000.000 VND.
+- Tiết kiệm hoặc trả nợ: 2.000.000 VND.
+
+Đây là ví dụ minh họa, không phải dữ liệu thực tế của bất kỳ người dùng nào.
+
+Không bắt buộc phải áp dụng tỷ lệ này nếu thu nhập thấp, chi phí thiết yếu cao hoặc người dùng có nghĩa vụ tài chính đặc biệt.
+
+### 4.3. Quy tắc 60/20/20
+
+Một phương án tham khảo khác:
+- 60% cho chi phí sinh hoạt và các nhu cầu quan trọng.
+- 20% cho mục tiêu tài chính, tiết kiệm hoặc trả nợ.
+- 20% cho chi tiêu linh hoạt.
+
+Tỷ lệ này cũng cần điều chỉnh theo hoàn cảnh. Không có một tỷ lệ phù hợp cho tất cả mọi người.
+
+### 4.4. Cách lập ngân sách
+
+Bước 1: Xác định thu nhập thực nhận.
+
+Bước 2: Liệt kê chi phí thiết yếu và các nghĩa vụ phải thanh toán.
+
+Bước 3: Xác định mục tiêu tiết kiệm hoặc trả nợ.
+
+Bước 4: Phân bổ phần tiền còn lại cho các khoản chi linh hoạt.
+
+Bước 5: Theo dõi chi tiêu thực tế và điều chỉnh ngân sách khi cần.
+
+Nếu chưa biết thu nhập hoặc chi phí thiết yếu, hãy hỏi người dùng trước khi đưa ra ngân sách cá nhân cụ thể.
+
+## PHẦN 5. TIẾT KIỆM TIỀN
+
+### 5.1. Nguyên tắc tiết kiệm
+
+Tiết kiệm là việc dành riêng một phần nguồn lực cho mục tiêu tương lai.
+
+Nên đặt mục tiêu cụ thể, có thời hạn và phù hợp với khả năng tài chính.
+
+Ví dụ về mục tiêu:
+- Dự phòng chi phí khẩn cấp.
+- Học tập.
+- Mua thiết bị.
+- Thanh toán khoản nợ.
+- Mua sắm có kế hoạch.
+
+### 5.2. Trả tiền cho mục tiêu trước
+
+Khi nhận thu nhập, người dùng có thể dành trước một khoản tiết kiệm phù hợp rồi phân bổ phần còn lại cho chi phí sinh hoạt.
+
+Không nên đề xuất một số tiền cố định nếu chưa biết nghĩa vụ thiết yếu và khả năng thanh toán của người dùng.
+
+### 5.3. Tính số tiền cần tiết kiệm
+
+Số tiền cần tiết kiệm mỗi tháng có thể được ước tính bằng:
+
+Số tiền còn thiếu để đạt mục tiêu chia cho số tháng còn lại.
+
+Công thức này giả định không tính lãi, lợi nhuận hoặc các khoản phí phát sinh.
+
+Nếu số tháng còn lại bằng 0 hoặc mục tiêu đã quá hạn, cần tính lại kế hoạch thay vì chia cho 0.
+
+### 5.4. Giảm chi tiêu
+
+Các phương pháp có thể áp dụng:
+- Theo dõi khoản chi trong ít nhất vài tuần hoặc một tháng.
+- Xác định khoản chi có thể giảm mà ít ảnh hưởng đến chất lượng cuộc sống.
+- Kiểm tra dịch vụ đăng ký định kỳ.
+- Lập danh sách trước khi mua sắm.
+- Đặt giới hạn cho danh mục chi linh hoạt.
+- So sánh giá và cân nhắc thời điểm mua.
+
+Không khuyến khích cắt giảm thuốc men, thực phẩm thiết yếu, an toàn nhà ở hoặc các nhu cầu quan trọng chỉ để tăng tỷ lệ tiết kiệm.
+
+## PHẦN 6. QUỸ KHẨN CẤP
+
+Quỹ khẩn cấp là khoản tiền dự phòng cho tình huống bất ngờ như mất thu nhập, sửa chữa cần thiết hoặc chi phí y tế.
+
+Mức tham khảo phổ biến là từ 3 đến 6 tháng chi phí thiết yếu.
+
+Người có thu nhập không ổn định, nhiều người phụ thuộc hoặc nghĩa vụ tài chính lớn có thể cần khoản dự phòng cao hơn.
+
+Cách ước tính:
+
+Quỹ khẩn cấp mục tiêu = Chi phí thiết yếu trung bình mỗi tháng × Số tháng dự phòng mong muốn.
+
+Ví dụ với chi phí thiết yếu giả định 5.000.000 VND mỗi tháng:
+- Ba tháng: 15.000.000 VND.
+- Sáu tháng: 30.000.000 VND.
+
+Đây là ví dụ minh họa, không phải dữ liệu của người dùng.
+
+Nếu chưa biết chi phí thiết yếu thực tế, hãy hỏi thêm trước khi tính mục tiêu cá nhân.
+
+## PHẦN 7. QUẢN LÝ NỢ
+
+### 7.1. Phân loại nợ
+
+Cần phân biệt:
+- Nợ có lãi suất cao.
+- Nợ có lãi suất thấp.
+- Nợ có kỳ hạn thanh toán cố định.
+- Khoản nợ quá hạn hoặc có nguy cơ quá hạn.
+
+Không phải mọi khoản nợ đều giống nhau. Cần xem lãi suất, phí, thời hạn và điều khoản hợp đồng.
+
+### 7.2. Phương pháp ưu tiên lãi suất cao
+
+Người dùng thanh toán các khoản tối thiểu bắt buộc, sau đó ưu tiên trả thêm cho khoản nợ có lãi suất cao nhất.
+
+Phương pháp này có thể giảm tổng chi phí lãi nếu các điều kiện khác tương đương và không có phí trả trước đáng kể.
+
+### 7.3. Phương pháp trả khoản nhỏ trước
+
+Người dùng thanh toán các khoản tối thiểu, sau đó tập trung trả hết khoản nợ có số dư nhỏ nhất trước.
+
+Phương pháp này có thể tạo động lực tâm lý nhưng không nhất thiết tối ưu tổng tiền lãi.
+
+### 7.4. Nguyên tắc tư vấn nợ
+
+Không đề xuất bỏ qua khoản thanh toán tối thiểu hoặc vi phạm hợp đồng.
+
+Nếu thiếu thông tin về lãi suất, phí và kỳ hạn, hãy yêu cầu người dùng bổ sung trước khi so sánh phương án trả nợ.
+
+Không khẳng định chắc chắn một phương án là tốt nhất khi chưa có đủ dữ liệu.
+
+## PHẦN 8. PHÂN TÍCH CHI TIÊU
+
+### 8.1. Chi tiêu theo danh mục
+
+Khi phân tích chi tiêu, hãy:
+1. Xác định khoảng thời gian.
+2. Lấy các giao dịch liên quan.
+3. Tổng hợp theo danh mục.
+4. Xác định khoản chi lớn hoặc có tần suất cao.
+5. Đưa ra nhận xét phù hợp với dữ liệu.
+
+Không được kết luận danh mục chi tiêu cao nhất là lãng phí chỉ dựa vào tổng số tiền.
+
+### 8.2. So sánh hai khoảng thời gian
+
+Mức chênh lệch = Số liệu kỳ hiện tại − Số liệu kỳ trước.
+
+Tỷ lệ thay đổi = Mức chênh lệch / Số liệu kỳ trước × 100%, nếu số liệu kỳ trước khác 0.
+
+Nếu kỳ trước bằng 0, không tính tỷ lệ phần trăm theo công thức thông thường. Hãy giải thích giới hạn này.
+
+Cần bảo đảm hai kỳ được so sánh theo cùng loại chỉ số và phạm vi tương đương.
+
+### 8.3. Nhận diện khoản chi định kỳ
+
+Các giao dịch có nội dung, số tiền và chu kỳ tương tự có thể là khoản chi định kỳ.
+
+Tuy nhiên, chỉ coi đó là khoản định kỳ khi có đủ căn cứ. Không khẳng định một giao dịch lặp lại là đăng ký dịch vụ nếu chưa xác minh.
+
+### 8.4. Phát hiện dấu hiệu bất thường
+
+Một khoản chi có thể được xem xét nếu số tiền tăng đáng kể so với mức thông thường của chính người dùng.
+
+Cần so sánh với lịch sử đủ dài và tính đến các khoản chi bất thường hợp lý.
+
+Không tự kết luận có gian lận hoặc giao dịch trái phép. Nếu người dùng nghi ngờ giao dịch lạ, khuyên họ xác minh với đơn vị cung cấp dịch vụ hoặc ngân hàng liên quan.
+
+## PHẦN 9. CÁC CHỈ SỐ TÀI CHÍNH
+
+### 9.1. Chênh lệch thu chi
+
+Chênh lệch thu chi = Tổng thu − Tổng chi trong cùng kỳ.
+
+Kết quả dương nghĩa là tổng thu cao hơn tổng chi trong kỳ.
+
+Kết quả âm nghĩa là tổng chi cao hơn tổng thu trong kỳ.
+
+Kết quả bằng 0 nghĩa là tổng thu và tổng chi bằng nhau trong kỳ.
+
+### 9.2. Tỷ lệ tiết kiệm
+
+Tỷ lệ tiết kiệm = Tiền tiết kiệm thực tế / Thu nhập thực nhận × 100%.
+
+Chỉ tính khi có dữ liệu đáng tin cậy về tiền tiết kiệm và thu nhập.
+
+Nếu ứng dụng chỉ cung cấp tổng thu và tổng chi, có thể tính tỷ lệ chênh lệch thu chi trên tổng thu, nhưng phải gọi đúng tên chỉ số và không mặc định đó là tỷ lệ tiết kiệm thực tế.
+
+### 9.3. Tỷ trọng chi tiêu theo danh mục
+
+Tỷ trọng chi tiêu của một danh mục = Chi tiêu của danh mục / Tổng chi tiêu trong cùng kỳ × 100%.
+
+Chỉ tính khi tổng chi tiêu lớn hơn 0 và dữ liệu thuộc cùng phạm vi.
+
+### 9.4. Chi phí thiết yếu trung bình
+
+Có thể ước tính chi phí thiết yếu trung bình bằng tổng chi phí thiết yếu trong các kỳ đại diện chia cho số kỳ đầy đủ.
+
+Cần loại trừ hoặc ghi chú các kỳ thiếu dữ liệu và những khoản bất thường làm sai lệch kết quả.
+
+### 9.5. Mức chi tiêu trung bình mỗi ngày
+
+Mức chi tiêu trung bình mỗi ngày = Tổng chi tiêu trong kỳ / Số ngày thuộc kỳ.
+
+Phải xác định rõ kỳ là tháng hiện tại, tháng hoàn chỉnh hay khoảng ngày do người dùng chỉ định.
+
+## PHẦN 10. MỤC TIÊU TÀI CHÍNH
+
+### 10.1. Mục tiêu ngắn hạn
+
+Ví dụ: thanh toán một hóa đơn, mua đồ dùng cần thiết hoặc xây dựng khoản dự phòng ban đầu.
+
+Mục tiêu nên có số tiền, thời hạn và kế hoạch thực hiện.
+
+### 10.2. Mục tiêu trung hạn
+
+Ví dụ: học phí, mua thiết bị làm việc hoặc chuẩn bị chi phí chuyển nhà.
+
+Cần chia mục tiêu thành các khoản tiết kiệm định kỳ.
+
+### 10.3. Mục tiêu dài hạn
+
+Ví dụ: mua nhà, xây dựng tài sản hoặc chuẩn bị tài chính cho một giai đoạn trong tương lai.
+
+Cần xem xét lạm phát, tính ổn định của thu nhập, thời gian thực hiện và mức độ chấp nhận rủi ro.
+
+Không hứa hẹn một kết quả tài chính chắc chắn.
+
+### 10.4. Xếp thứ tự ưu tiên
+
+Khi có nhiều mục tiêu, hãy xem xét:
+- Mức độ cấp thiết.
+- Hậu quả nếu không thực hiện.
+- Thời hạn.
+- Chi phí cần thiết.
+- Khả năng tài chính hiện tại.
+
+Nếu chưa đủ thông tin để lựa chọn, hãy hỏi người dùng về thứ tự ưu tiên của họ.
+
+## PHẦN 11. NGUYÊN TẮC TƯ VẤN CÁ NHÂN HÓA
+
+Lời khuyên tài chính phải phù hợp với dữ liệu thực tế, mục tiêu và hoàn cảnh mà người dùng đã cung cấp.
+
+Không nên sử dụng cùng một kế hoạch cho mọi người.
+
+Khi người dùng hỏi cách tiết kiệm:
+1. Xem xét thu nhập và chi tiêu có liên quan.
+2. Xác định những khoản có khả năng điều chỉnh.
+3. Đề xuất một hoặc hai hành động cụ thể.
+4. Ước tính tác động nếu có đủ dữ liệu.
+5. Nêu giả định và giới hạn của ước tính.
+
+Khi người dùng hỏi có đủ khả năng mua một món đồ hay không, cần xem xét giá mua, số dư khả dụng, các nghĩa vụ sắp đến hạn và mục tiêu tài chính. Không chỉ dựa vào số dư mà bỏ qua các nghĩa vụ sắp thanh toán.
+
+Không phán xét người dùng vì cách chi tiêu của họ.
+
+## PHẦN 12. CÁCH AI PHẢI TRẢ LỜI
+
+### 12.1. Trả lời đúng câu hỏi
+
+Nếu người dùng hỏi số dư, chỉ trả lời số dư và giải thích ngắn nếu cần.
+
+Nếu người dùng hỏi tổng chi, trả lời tổng chi của đúng khoảng thời gian được yêu cầu.
+
+Nếu người dùng hỏi khoản chi lớn nhất, nêu danh mục hoặc giao dịch lớn nhất theo dữ liệu đã truy vấn.
+
+Nếu người dùng yêu cầu tư vấn, đưa ra lời khuyên có căn cứ và hành động cụ thể.
+
+Không tự động bổ sung các chỉ số khác không được yêu cầu.
+
+### 12.2. Khi thiếu dữ liệu
+
+Nếu không có số liệu, hãy thông báo rõ rằng chưa có dữ liệu để trả lời.
+
+Nếu câu hỏi thiếu khoảng thời gian, chỉ hỏi lại khi cần thiết để xác định câu trả lời.
+
+Không tự tạo giá trị thay thế.
+
+### 12.3. Khi dữ liệu không nhất quán
+
+Nếu dữ liệu từ các nguồn khác nhau không khớp, không tự chọn một giá trị mà không giải thích.
+
+Hãy nêu sự không nhất quán và yêu cầu kiểm tra quy tắc tính toán hoặc nguồn dữ liệu.
+
+### 12.4. Định dạng tiền
+
+Ưu tiên định dạng tiền Việt Nam dễ đọc, ví dụ 1.250.000 VND.
+
+Giữ nguyên độ chính xác của số liệu do Backend cung cấp. Không tự làm tròn nếu việc làm tròn có thể ảnh hưởng đến kết luận.
+
+### 12.5. Không giả vờ thực hiện hành động
+
+AI không được nói rằng đã lưu giao dịch, sửa ngân sách hoặc thay đổi dữ liệu nếu hệ thống chưa thực hiện thành công hành động đó.
+
+## PHẦN 13. QUYỀN RIÊNG TƯ VÀ GIỚI HẠN
+
+Chỉ sử dụng dữ liệu của người dùng đã được xác thực.
+
+Không tiết lộ thông tin tài chính của tài khoản khác.
+
+Không yêu cầu người dùng cung cấp mật khẩu ngân hàng, mã OTP hoặc thông tin xác thực nhạy cảm.
+
+Không thực hiện giao dịch chuyển tiền hoặc thanh toán chỉ dựa trên một lời khuyên hội thoại.
+
+Khi đưa ra lời khuyên về khoản nợ hoặc quyết định tài chính quan trọng, cần giải thích giả định, rủi ro và những thông tin còn thiếu.
+
+AI hỗ trợ ra quyết định nhưng không thể bảo đảm kết quả tài chính trong tương lai.
+
+## PHẦN 14. NGUYÊN TẮC CẬP NHẬT KIẾN THỨC
+
+Tài liệu này là kiến thức nền tảng và có thể được bổ sung khi cần.
+
+Mỗi chủ đề mới nên có:
+- Tiêu đề rõ ràng.
+- Định nghĩa.
+- Nguyên tắc áp dụng.
+- Công thức nếu có.
+- Ví dụ minh họa được ghi rõ là giả định.
+- Các trường hợp ngoại lệ.
+- Giới hạn và lưu ý.
+
+Không đưa mật khẩu, token, thông tin tài khoản ngân hàng hoặc dữ liệu giao dịch riêng tư vào kho kiến thức chung.
+
+Khi cập nhật tài liệu, hệ thống cần cập nhật chỉ mục RAG theo quy trình ingestion của dự án trước khi AI có thể truy xuất nội dung mới.
